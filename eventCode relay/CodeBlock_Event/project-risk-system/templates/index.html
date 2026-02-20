@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Risk Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Real-Time Project Risk & Delay Prediction</h1>
+
+    <form action="/predict" method="post">
+        <label>Task Completion (%):</label>
+        <input type="number" name="task_completion" required>
+
+        <label>Days Remaining:</label>
+        <input type="number" name="days_remaining" required>
+
+        <label>Team Size:</label>
+        <input type="number" name="team_size" required>
+
+        <label>Project Complexity (1-5):</label>
+        <input type="number" name="complexity" required>
+
+        <button type="submit">Analyze Risk</button>
+    </form>
+
+    {% if risk %}
+    <h2>Risk Score: {{ risk }}%</h2>
+    <h3>Status: {{ category }}</h3>
+    {% endif %}
+</body>
+</html>
